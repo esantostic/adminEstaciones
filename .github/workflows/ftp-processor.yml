@@ -1,0 +1,39 @@
+# Nombre de tu tarea automática
+name: Procesador de Archivos FTP
+
+# "Cuándo" se debe ejecutar
+on:
+  # Cada 15 minutos, automáticamente
+  schedule:
+    - cron: '*/15 * * * *'
+  # También permite ejecutarlo manualmente desde la pestaña "Actions" de GitHub
+  workflow_dispatch:
+
+# "Qué" debe hacer
+jobs:
+  ftp-job:
+    runs-on: ubuntu-latest # Usará una máquina virtual con Linux
+
+    steps:
+      # 1. Descarga tu código del repositorio a la máquina virtual
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 2. Configura el entorno de PHP
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2' # Puedes usar la versión de PHP que prefieras
+
+      # 3. Ejecuta tu script procesador
+      - name: Run FTP Processor Script
+        run: php procesador.php
+        env:
+          # Aquí pasamos los secretos de forma segura al script
+          DB_HOST: ${{ secrets.DB_HOST }}
+          DB_NAME: ${{ secrets.DB_NAME }}
+          DB_USER: ${{ secrets.DB_USER }}
+          DB_PASS: ${{ secrets.DB_PASS }}
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASS: ${{ secrets.FTP_PASS }}
